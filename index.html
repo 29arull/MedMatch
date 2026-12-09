@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MedMatch</title>
+<meta name="claude:search" content="Landing page for MedMatch, a student built startup that connects high school students with doctors who have already agreed to host them for shadowing. Explains the problem with cold emailing practices, how the matching works, survey data on what students want, pay per match pricing held in escrow, a section for physicians, and a signup form. Deep green and teal marketing site, similar to a startup pilot waitlist page.">
+<meta name="description" content="MedMatch connects high school students with doctors who have already agreed to host them for shadowing.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 50'%3E%3Crect width='42' height='50' rx='17' fill='%232E52A8'/%3E%3Crect x='22' width='42' height='50' rx='17' fill='%239CBEEE' fill-opacity='.85'/%3E%3Cpath d='M27.6 10.5h8.8v10.1h10.1v8.8H36.4v10.1h-8.8V29.4H17.5v-8.8h10.1z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="#top" aria-label="MedMatch home">
+      <svg class="mark" viewBox="0 0 64 50" aria-hidden="true">
+        <rect x="0" y="0" width="42" height="50" rx="17" fill="#2E52A8"></rect>
+        <rect x="22" y="0" width="42" height="50" rx="17" fill="#9CBEEE" fill-opacity=".85"></rect>
+        <path d="M27.6 10.5h8.8v10.1h10.1v8.8H36.4v10.1h-8.8V29.4H17.5v-8.8h10.1z" fill="#FFFFFF"></path>
+      </svg>
+      <span><b>Med</b><i>Match</i></span>
+    </a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#how">How it works</a>
+      <a href="#proof">What students want</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#doctors">For doctors</a>
+    </nav>
+    <a class="btn btn-sm" href="#join">Get matched</a>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- hero -->
+  <section class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="pill">Bay Area pilot</p>
+        <h1>Shadowing shouldn't depend on who your parents know.</h1>
+        <p class="lead">Every doctor on MedMatch has already agreed to host a student. You're not sending another cold email into a void. You're getting introduced to someone who already said yes.</p>
+        <div class="row">
+          <a class="btn" href="#join">I'm a student</a>
+          <a class="btn btn-ghost" href="#doctors">I'm a doctor</a>
+        </div>
+        <p class="fineprint">You're only charged after the shadowing actually happens.</p>
+      </div>
+
+      <div class="hero-card" aria-label="Example match">
+        <div class="card-top">
+          <span class="dot"></span>
+          <span class="card-label">MATCH CONFIRMED</span>
+        </div>
+        <div class="card-body">
+          <div class="avatar" aria-hidden="true">RK</div>
+          <div>
+            <h3>Dr. R. Kapoor</h3>
+            <p class="muted">Cardiology · Santa Clara</p>
+          </div>
+        </div>
+        <ul class="card-list">
+          <li><span>Date</span><strong>Sat, Jan 17</strong></li>
+          <li><span>Hours</span><strong>4</strong></li>
+          <li><span>Minimum age</span><strong>16</strong></li>
+          <li><span>Paperwork</span><strong>Signed, 2 of 2</strong></li>
+        </ul>
+        <div class="card-foot">
+          <span>Fee held in escrow</span>
+          <strong>$40</strong>
+        </div>
+        <p class="card-note">Sample match. Not a real placement.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- stats -->
+  <section class="strip">
+    <div class="wrap strip-grid">
+      <div><strong>40</strong><span>student and parent interviews</span></div>
+      <div><strong>40</strong><span>survey responses on 13 features</span></div>
+      <div><strong>0</strong><span>cold emails a student has to send</span></div>
+    </div>
+  </section>
+
+  <!-- problem -->
+  <section class="section" id="problem">
+    <div class="wrap">
+      <p class="eyebrow">THE PROBLEM</p>
+      <h2>Finding programs was never the hard part.</h2>
+      <p class="sub">Students can already find listings. What they can't do is get a doctor to say yes.</p>
+      <div class="cards three">
+        <article class="card">
+          <h3>Cold emails go nowhere</h3>
+          <p>A student emails ten practices and hears back from none. Offices aren't set up to field requests from strangers, so the message dies at the front desk.</p>
+        </article>
+        <article class="card">
+          <h3>It runs on connections</h3>
+          <p>The students who do get shadowing almost always get it through a parent, a neighbor or a family friend. If you don't have that, you're stuck.</p>
+        </article>
+        <article class="card">
+          <h3>The paperwork is invisible</h3>
+          <p>Age minimums, liability waivers and consent forms differ at every office and are never posted anywhere. Students lose placements they already earned.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- how it works -->
+  <section class="section alt" id="how">
+    <div class="wrap">
+      <p class="eyebrow">HOW IT WORKS</p>
+      <h2>We do the hard part before you show up.</h2>
+      <ol class="steps">
+        <li>
+          <span class="num">1</span>
+          <h3>We recruit the doctor first</h3>
+          <p>We go office to office and confirm a physician is willing to host. We record their specialty, location, availability, minimum age and exactly what paperwork they need.</p>
+        </li>
+        <li>
+          <span class="num">2</span>
+          <h3>You tell us what you need</h3>
+          <p>Your age, where you are, when you're free and what specialty you want to see. Takes about two minutes.</p>
+        </li>
+        <li>
+          <span class="num">3</span>
+          <h3>We match you</h3>
+          <p>Not a list of leads. One doctor who fits your schedule, your location and your age, and who has already agreed to take a student.</p>
+        </li>
+        <li>
+          <span class="num">4</span>
+          <h3>We handle the forms</h3>
+          <p>Liability and consent get signed on MedMatch instead of landing on the office's desk. Your hours are logged and verified when you're done.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- proof -->
+  <section class="section" id="proof">
+    <div class="wrap">
+      <p class="eyebrow">WHAT WE LEARNED</p>
+      <h2>We asked 40 people what actually matters.</h2>
+      <p class="sub">A Kano survey across 13 features. The results changed what we built first. Importance is scored out of 4.</p>
+
+      <div class="chart" role="img" aria-label="Feature importance scores out of four: paperwork handled 3.97, matching by location and schedule 3.97, eligibility filters 3.74, verified hours log 3.55, matched with a specific doctor 3.44, fast doctor response 3.05, in app messaging 2.87.">
+        <div class="bar"><span class="bl">Paperwork handled</span><span class="bt"><span class="bf" style="width:99%"></span></span><span class="bv">3.97</span></div>
+        <div class="bar"><span class="bl">Location and schedule</span><span class="bt"><span class="bf" style="width:99%"></span></span><span class="bv">3.97</span></div>
+        <div class="bar"><span class="bl">Eligibility filters</span><span class="bt"><span class="bf" style="width:94%"></span></span><span class="bv">3.74</span></div>
+        <div class="bar"><span class="bl">Verified hours log</span><span class="bt"><span class="bf" style="width:89%"></span></span><span class="bv">3.55</span></div>
+        <div class="bar"><span class="bl">A specific doctor</span><span class="bt"><span class="bf" style="width:86%"></span></span><span class="bv">3.44</span></div>
+        <div class="bar"><span class="bl">Fast doctor response</span><span class="bt"><span class="bf" style="width:76%"></span></span><span class="bv">3.05</span></div>
+        <div class="bar dim"><span class="bl">In app messaging</span><span class="bt"><span class="bf" style="width:72%"></span></span><span class="bv">2.87</span></div>
+      </div>
+
+      <div class="cards two">
+        <article class="card">
+          <h3>The surprise</h3>
+          <p>Getting matched with a specific doctor, the thing we talk about most, only ranked fifth. Paperwork and logistics ranked first. So that's what we built first.</p>
+        </article>
+        <article class="card">
+          <h3>The thing nobody wanted</h3>
+          <p>In app messaging with doctors came last. A chunk of respondents said they'd rather not have it at all. We cut it.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- comparison -->
+  <section class="section alt">
+    <div class="wrap">
+      <p class="eyebrow">THE DIFFERENCE</p>
+      <h2>Everyone else hands you a list and wishes you luck.</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">&nbsp;</th>
+              <th scope="col">Cold emailing</th>
+              <th scope="col">Program directories</th>
+              <th scope="col">Hospital programs</th>
+              <th scope="col" class="hi">MedMatch</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Doctor already said yes</th><td>No</td><td>No</td><td>Sometimes</td><td class="hi">Yes</td></tr>
+            <tr><th scope="row">Matched to your schedule</th><td>No</td><td>No</td><td>No</td><td class="hi">Yes</td></tr>
+            <tr><th scope="row">Paperwork handled</th><td>No</td><td>No</td><td>Partly</td><td class="hi">Yes</td></tr>
+            <tr><th scope="row">Open to under 18</th><td>Rarely</td><td>Varies</td><td>Rarely</td><td class="hi">Yes</td></tr>
+            <tr><th scope="row">Wait time</th><td>Weeks, usually nothing</td><td>You do the chasing</td><td>Months, waitlisted</td><td class="hi">Days</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- pricing -->
+  <section class="section" id="pricing">
+    <div class="wrap narrow">
+      <p class="eyebrow">PRICING</p>
+      <h2>You pay after the shadowing happens. Not before.</h2>
+      <div class="price">
+        <div class="price-head">
+          <span class="amount">$20 to $50</span>
+          <span class="per">one time, per match</span>
+        </div>
+        <ul class="ticks">
+          <li>No subscription. No monthly charge for months you don't use.</li>
+          <li>The fee goes into escrow when you're matched.</li>
+          <li>It only releases to us once the shadowing is confirmed.</li>
+          <li>Doctor cancels or the placement falls through? Nobody gets charged.</li>
+          <li>Want to try a second specialty later? That's a new match, new fee.</li>
+        </ul>
+      </div>
+      <p class="sub center">We started with a monthly subscription. Our mentor pointed out that students use this twice, not every week, so a monthly charge makes you pay for months you get nothing out of. He was right, so we changed it.</p>
+    </div>
+  </section>
+
+  <!-- doctors -->
+  <section class="section dark" id="doctors">
+    <div class="wrap">
+      <p class="eyebrow">FOR PHYSICIANS</p>
+      <h2>Hosting a student shouldn't cost you an afternoon of admin.</h2>
+      <p class="sub">We screen the student, match on your terms, and keep the paperwork off your desk. You set the age minimum, the dates and how many hours.</p>
+      <div class="cards three">
+        <article class="card">
+          <h3>You stay in control</h3>
+          <p>Your availability, your minimum age, your specialty, your call on every single request. Nothing is booked without you.</p>
+        </article>
+        <article class="card">
+          <h3>Forms live with us</h3>
+          <p>Liability and consent are signed on MedMatch before the student arrives, so your front desk never touches it.</p>
+        </article>
+        <article class="card">
+          <h3>Something back for your time</h3>
+          <p>We're testing a few options with physicians right now, including a share of the match fee. Tell us what would actually be worth it.</p>
+        </article>
+      </div>
+      <a class="btn btn-light" href="#join">Talk to us</a>
+    </div>
+  </section>
+
+  <!-- join -->
+  <section class="section" id="join">
+    <div class="wrap narrow">
+      <p class="eyebrow">JOIN THE PILOT</p>
+      <h2>We're matching our first students in the Bay Area.</h2>
+      <p class="sub">Early placements are limited because every doctor is recruited by hand. Leave your email and we'll reach out.</p>
+
+      <div class="toggle" role="tablist" aria-label="Who are you">
+        <button type="button" class="tab active" role="tab" aria-selected="true" data-role="student">I'm a student or parent</button>
+        <button type="button" class="tab" role="tab" aria-selected="false" data-role="doctor">I'm a physician</button>
+      </div>
+
+      <form class="form" id="signup" novalidate>
+        <div class="field">
+          <label for="name">Name</label>
+          <input id="name" name="name" type="text" autocomplete="name" required>
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" autocomplete="email" required>
+        </div>
+        <div class="field" data-only="student">
+          <label for="specialty">Specialty you want to see</label>
+          <input id="specialty" name="specialty" type="text" placeholder="Cardiology, pediatrics, not sure yet">
+        </div>
+        <div class="field" data-only="student">
+          <label for="city">City</label>
+          <input id="city" name="city" type="text" placeholder="San Jose">
+        </div>
+        <div class="field hidden" data-only="doctor">
+          <label for="practice">Practice type</label>
+          <input id="practice" name="practice" type="text" placeholder="Private practice, community clinic, hospital">
+        </div>
+        <div class="field hidden" data-only="doctor">
+          <label for="incentive">What would make hosting a student worth it?</label>
+          <input id="incentive" name="incentive" type="text" placeholder="Be honest, this is the question we need answered">
+        </div>
+        <input type="hidden" name="role" id="role" value="student">
+        <button class="btn btn-wide" type="submit">Send it</button>
+        <p class="form-note" id="formNote" role="status"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- faq -->
+  <section class="section alt">
+    <div class="wrap narrow">
+      <p class="eyebrow">QUESTIONS</p>
+      <h2>Straight answers</h2>
+      <details>
+        <summary>Is this just a list of programs?</summary>
+        <p>No. A list is what already exists and it doesn't work. Every physician on MedMatch has been contacted by us and has agreed to host a student before they ever appear in a match.</p>
+      </details>
+      <details>
+        <summary>What if I'm under 18?</summary>
+        <p>Age minimums vary by office, which is exactly why they're a filter. We only match you with doctors whose minimum you meet, so you never find out you're too young after you've already been told yes.</p>
+      </details>
+      <details>
+        <summary>What happens if the shadowing gets cancelled?</summary>
+        <p>Nothing is charged. The fee sits in escrow until the placement is confirmed as completed. If it doesn't happen, the money goes back.</p>
+      </details>
+      <details>
+        <summary>Do you have doctors yet?</summary>
+        <p>We're recruiting them now, in person, one office at a time. That's deliberate. A platform full of students and no physicians helps nobody, so supply comes first.</p>
+      </details>
+      <details>
+        <summary>Who's building this?</summary>
+        <p>Arul Maari and Kyle Li, out of Honors Entrepreneurship at the Harker School, with mentorship from Azhar Alavi.</p>
+      </details>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <div class="brand">
+      <svg class="mark" viewBox="0 0 64 50" aria-hidden="true">
+        <rect x="0" y="0" width="42" height="50" rx="17" fill="#4A79D8"></rect>
+        <rect x="22" y="0" width="42" height="50" rx="17" fill="#A8C6F0" fill-opacity=".85"></rect>
+        <path d="M27.6 10.5h8.8v10.1h10.1v8.8H36.4v10.1h-8.8V29.4H17.5v-8.8h10.1z" fill="#FFFFFF"></path>
+      </svg>
+      <span><b>Med</b><i>Match</i></span>
+    </div>
+    <p>A student project in progress. Bay Area, 2026.</p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
