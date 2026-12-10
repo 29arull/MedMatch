@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MedMatch</title>
-<meta name="claude:search" content="Landing page for MedMatch, a student built startup that connects high school students with doctors who have already agreed to host them for shadowing. Explains the problem with cold emailing practices, how the matching works, survey data on what students want, pay per match pricing held in escrow, a section for physicians, and a signup form. Deep green and teal marketing site, similar to a startup pilot waitlist page.">
+<meta name="claude:search" content="Landing page for MedMatch, a student built startup that connects high school students with doctors who have already agreed to host them for shadowing. Explains the problem with cold emailing practices, how matching works, survey data on what students want, pay per match pricing held in escrow, a section for physicians, and a signup form. Deep blue marketing site, similar to a startup pilot waitlist page, with a link to a doctor browse page.">
 <meta name="description" content="MedMatch connects high school students with doctors who have already agreed to host them for shadowing.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 50'%3E%3Crect width='42' height='50' rx='17' fill='%232E52A8'/%3E%3Crect x='22' width='42' height='50' rx='17' fill='%239CBEEE' fill-opacity='.85'/%3E%3Cpath d='M27.6 10.5h8.8v10.1h10.1v8.8H36.4v10.1h-8.8V29.4H17.5v-8.8h10.1z' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -15,6 +15,8 @@
 <body>
 
 <a class="skip" href="#main">Skip to content</a>
+
+<div class="progress" aria-hidden="true"><span id="progressFill"></span></div>
 
 <header class="nav">
   <div class="wrap nav-inner">
@@ -28,11 +30,12 @@
     </a>
     <nav class="nav-links" aria-label="Main">
       <a href="#how">How it works</a>
-      <a href="#proof">What students want</a>
+      <a href="doctors.html">Browse doctors</a>
+      <a href="#proof">The data</a>
       <a href="#pricing">Pricing</a>
       <a href="#doctors">For doctors</a>
     </nav>
-    <a class="btn btn-sm" href="#join">Get matched</a>
+    <a class="btn btn-sm" href="doctors.html">Get matched</a>
   </div>
 </header>
 
@@ -40,14 +43,16 @@
 
   <!-- hero -->
   <section class="hero" id="top">
+    <div class="blob b1" data-depth="0.18" aria-hidden="true"></div>
+    <div class="blob b2" data-depth="-0.1" aria-hidden="true"></div>
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <p class="pill">Bay Area pilot</p>
+        <p class="pill"><span class="ping" aria-hidden="true"></span> Bay Area pilot, now recruiting</p>
         <h1>Shadowing shouldn't depend on who your parents know.</h1>
         <p class="lead">Every doctor on MedMatch has already agreed to host a student. You're not sending another cold email into a void. You're getting introduced to someone who already said yes.</p>
         <div class="row">
-          <a class="btn" href="#join">I'm a student</a>
-          <a class="btn btn-ghost" href="#doctors">I'm a doctor</a>
+          <a class="btn" href="doctors.html">Browse doctors</a>
+          <a class="btn btn-ghost" href="#doctors">I'm a physician</a>
         </div>
         <p class="fineprint">You're only charged after the shadowing actually happens.</p>
       </div>
@@ -82,15 +87,15 @@
   <!-- stats -->
   <section class="strip">
     <div class="wrap strip-grid">
-      <div><strong>40</strong><span>student and parent interviews</span></div>
-      <div><strong>40</strong><span>survey responses on 13 features</span></div>
-      <div><strong>0</strong><span>cold emails a student has to send</span></div>
+      <div><strong data-count="40">40</strong><span>student and parent interviews</span></div>
+      <div><strong data-count="40">40</strong><span>survey responses on 13 features</span></div>
+      <div><strong data-count="0">0</strong><span>cold emails a student has to send</span></div>
     </div>
   </section>
 
   <!-- problem -->
   <section class="section" id="problem">
-    <div class="wrap">
+    <div class="wrap reveal">
       <p class="eyebrow">THE PROBLEM</p>
       <h2>Finding programs was never the hard part.</h2>
       <p class="sub">Students can already find listings. What they can't do is get a doctor to say yes.</p>
@@ -112,38 +117,138 @@
   </section>
 
   <!-- how it works -->
-  <section class="section alt" id="how">
-    <div class="wrap">
-      <p class="eyebrow">HOW IT WORKS</p>
-      <h2>We do the hard part before you show up.</h2>
-      <ol class="steps">
-        <li>
+  <section class="section alt pin-sec" id="how">
+    <div class="wrap pin-grid">
+
+      <div class="pin-left">
+        <p class="eyebrow">HOW IT WORKS</p>
+        <h2>We do the hard part before you show up.</h2>
+        <p class="sub">Four steps, and three of them are ours.</p>
+
+        <div class="prog">
+          <span class="prog-track"><span class="prog-fill" id="howFill"></span></span>
+          <span class="prog-num"><b id="howNum">1</b> of 4</span>
+        </div>
+
+        <div class="panels" id="howPanels" aria-hidden="true">
+          <div class="panel on">
+            <h4>RECRUITING</h4>
+            <div class="prow"><span>Dr. R. Kapoor</span><strong>Cardiology</strong></div>
+            <div class="prow"><span>Visited in person</span><strong class="yes">Yes</strong></div>
+            <div class="prow"><span>Agreed to host</span><strong class="yes">Yes</strong></div>
+            <div class="prow"><span>Minimum age</span><strong>16</strong></div>
+            <div class="prow"><span>Forms needed</span><strong>2</strong></div>
+          </div>
+
+          <div class="panel">
+            <h4>YOUR PROFILE</h4>
+            <div class="prow"><span>Age</span><strong>16</strong></div>
+            <div class="prow"><span>City</span><strong>San Jose</strong></div>
+            <div class="prow"><span>Specialty</span><strong>Cardiology</strong></div>
+            <div class="prow"><span>Free</span><strong>Weekends</strong></div>
+            <div class="prow"><span>Time to fill out</span><strong>2 minutes</strong></div>
+          </div>
+
+          <div class="panel">
+            <h4>MATCHED</h4>
+            <div class="pair">
+              <div class="avatar">You</div>
+              <span class="link"></span>
+              <div class="avatar">RK</div>
+            </div>
+            <div class="prow" style="margin-top:14px"><span>Age minimum</span><strong class="yes">Met</strong></div>
+            <div class="prow"><span>Schedule</span><strong class="yes">Overlaps</strong></div>
+            <div class="prow"><span>Distance</span><strong>12 minutes</strong></div>
+          </div>
+
+          <div class="panel">
+            <h4>PAPERWORK</h4>
+            <div class="prow"><span>Liability waiver</span><strong class="yes">Signed</strong></div>
+            <div class="prow"><span>Parent consent</span><strong class="yes">Signed</strong></div>
+            <div class="prow"><span>Sent to office</span><strong class="yes">Yes</strong></div>
+            <div class="prow"><span>Hours logged</span><strong>4</strong></div>
+            <div class="prow"><span>Fee released</span><strong>After the visit</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <ol class="pin-steps" id="howSteps">
+        <li class="pstep on">
           <span class="num">1</span>
           <h3>We recruit the doctor first</h3>
-          <p>We go office to office and confirm a physician is willing to host. We record their specialty, location, availability, minimum age and exactly what paperwork they need.</p>
+          <p>We go office to office and confirm a physician is willing to host. We record their specialty, location, availability, minimum age and exactly what paperwork they need. This is the slow part, and it is ours, not yours.</p>
         </li>
-        <li>
+        <li class="pstep">
           <span class="num">2</span>
           <h3>You tell us what you need</h3>
-          <p>Your age, where you are, when you're free and what specialty you want to see. Takes about two minutes.</p>
+          <p>Your age, where you are, when you're free and what specialty you want to see. Two minutes, and you never write a cold email again.</p>
         </li>
-        <li>
+        <li class="pstep">
           <span class="num">3</span>
           <h3>We match you</h3>
-          <p>Not a list of leads. One doctor who fits your schedule, your location and your age, and who has already agreed to take a student.</p>
+          <p>Not a list of leads to chase. One doctor who fits your schedule, your location and your age, and who has already said yes to taking a student.</p>
         </li>
-        <li>
+        <li class="pstep">
           <span class="num">4</span>
           <h3>We handle the forms</h3>
-          <p>Liability and consent get signed on MedMatch instead of landing on the office's desk. Your hours are logged and verified when you're done.</p>
+          <p>Liability and consent get signed on MedMatch instead of landing on the office's desk. Your hours are logged and verified when you're done, and only then does the fee go through.</p>
         </li>
       </ol>
+
+    </div>
+  </section>
+
+  <!-- browse teaser -->
+  <section class="section" id="browse">
+    <div class="wrap reveal">
+      <p class="eyebrow">THE ROSTER</p>
+      <h2>See who's taking students right now.</h2>
+      <p class="sub">Filter by specialty, city, your age and how far out you can go. Send one request and we take it from there.</p>
+      <div class="cards three">
+        <article class="card">
+          <div class="doc-head">
+            <div class="avatar" aria-hidden="true">MO</div>
+            <div>
+              <h3>Dr. M. Okafor</h3>
+              <p class="doc-spec">Pediatrics</p>
+              <p class="doc-place">Community clinic · San Jose</p>
+            </div>
+          </div>
+          <span class="badge open">Accepting students</span>
+        </article>
+        <article class="card">
+          <div class="doc-head">
+            <div class="avatar" aria-hidden="true">LT</div>
+            <div>
+              <h3>Dr. L. Tran</h3>
+              <p class="doc-spec">Family Medicine</p>
+              <p class="doc-place">Group practice · Sunnyvale</p>
+            </div>
+          </div>
+          <span class="badge few">1 spot left</span>
+        </article>
+        <article class="card">
+          <div class="doc-head">
+            <div class="avatar" aria-hidden="true">JA</div>
+            <div>
+              <h3>Dr. J. Alvarez</h3>
+              <p class="doc-spec">Orthopedics</p>
+              <p class="doc-place">Group practice · Fremont</p>
+            </div>
+          </div>
+          <span class="badge open">Accepting students</span>
+        </article>
+      </div>
+      <div class="row">
+        <a class="btn" href="doctors.html">Browse all doctors</a>
+      </div>
+      <p class="fineprint">Sample profiles for our demo. Our real roster is being recruited now.</p>
     </div>
   </section>
 
   <!-- proof -->
-  <section class="section" id="proof">
-    <div class="wrap">
+  <section class="section alt" id="proof">
+    <div class="wrap reveal">
       <p class="eyebrow">WHAT WE LEARNED</p>
       <h2>We asked 40 people what actually matters.</h2>
       <p class="sub">A Kano survey across 13 features. The results changed what we built first. Importance is scored out of 4.</p>
@@ -172,8 +277,8 @@
   </section>
 
   <!-- comparison -->
-  <section class="section alt">
-    <div class="wrap">
+  <section class="section">
+    <div class="wrap reveal">
       <p class="eyebrow">THE DIFFERENCE</p>
       <h2>Everyone else hands you a list and wishes you luck.</h2>
       <div class="table-wrap">
@@ -200,8 +305,8 @@
   </section>
 
   <!-- pricing -->
-  <section class="section" id="pricing">
-    <div class="wrap narrow">
+  <section class="section alt" id="pricing">
+    <div class="wrap narrow reveal">
       <p class="eyebrow">PRICING</p>
       <h2>You pay after the shadowing happens. Not before.</h2>
       <div class="price">
@@ -223,7 +328,7 @@
 
   <!-- doctors -->
   <section class="section dark" id="doctors">
-    <div class="wrap">
+    <div class="wrap reveal">
       <p class="eyebrow">FOR PHYSICIANS</p>
       <h2>Hosting a student shouldn't cost you an afternoon of admin.</h2>
       <p class="sub">We screen the student, match on your terms, and keep the paperwork off your desk. You set the age minimum, the dates and how many hours.</p>
@@ -247,7 +352,7 @@
 
   <!-- join -->
   <section class="section" id="join">
-    <div class="wrap narrow">
+    <div class="wrap narrow reveal">
       <p class="eyebrow">JOIN THE PILOT</p>
       <h2>We're matching our first students in the Bay Area.</h2>
       <p class="sub">Early placements are limited because every doctor is recruited by hand. Leave your email and we'll reach out.</p>
@@ -291,7 +396,7 @@
 
   <!-- faq -->
   <section class="section alt">
-    <div class="wrap narrow">
+    <div class="wrap narrow reveal">
       <p class="eyebrow">QUESTIONS</p>
       <h2>Straight answers</h2>
       <details>
@@ -308,7 +413,7 @@
       </details>
       <details>
         <summary>Do you have doctors yet?</summary>
-        <p>We're recruiting them now, in person, one office at a time. That's deliberate. A platform full of students and no physicians helps nobody, so supply comes first.</p>
+        <p>We're recruiting them now, in person, one office at a time. That's deliberate. A platform full of students and no physicians helps nobody, so supply comes first. The profiles on our browse page are samples until the real roster is signed.</p>
       </details>
       <details>
         <summary>Who's building this?</summary>
@@ -321,14 +426,20 @@
 
 <footer class="footer">
   <div class="wrap footer-inner">
-    <div class="brand">
+    <a class="brand" href="#top">
       <svg class="mark" viewBox="0 0 64 50" aria-hidden="true">
         <rect x="0" y="0" width="42" height="50" rx="17" fill="#4A79D8"></rect>
         <rect x="22" y="0" width="42" height="50" rx="17" fill="#A8C6F0" fill-opacity=".85"></rect>
         <path d="M27.6 10.5h8.8v10.1h10.1v8.8H36.4v10.1h-8.8V29.4H17.5v-8.8h10.1z" fill="#FFFFFF"></path>
       </svg>
       <span><b>Med</b><i>Match</i></span>
-    </div>
+    </a>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="doctors.html">Browse doctors</a>
+      <a href="#how">How it works</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#join">Join</a>
+    </nav>
     <p>A student project in progress. Bay Area, 2026.</p>
   </div>
 </footer>

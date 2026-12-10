@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Browse doctors · MedMatch</title>
+<meta name="claude:search" content="The doctor browse page of the MedMatch demo site. Students filter a grid of physician cards by specialty, city, minimum age and availability, then open a request form to ask for a match. Shows the escrow fee and a confirmation state. All physician profiles are clearly labelled sample data for a class demo, not real doctors.">
+<meta name="description" content="Browse physicians who have agreed to host high school students for shadowing, and request a match.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 50'%3E%3Crect width='42' height='50' rx='17' fill='%232E52A8'/%3E%3Crect x='22' width='42' height='50' rx='17' fill='%239CBEEE' fill-opacity='.85'/%3E%3Cpath d='M27.6 10.5h8.8v10.1h10.1v8.8H36.4v10.1h-8.8V29.4H17.5v-8.8h10.1z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<a class="skip" href="#results">Skip to results</a>
+
+<div class="progress" aria-hidden="true"><span id="progressFill"></span></div>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="index.html" aria-label="MedMatch home">
+      <svg class="mark" viewBox="0 0 64 50" aria-hidden="true">
+        <rect x="0" y="0" width="42" height="50" rx="17" fill="#2E52A8"></rect>
+        <rect x="22" y="0" width="42" height="50" rx="17" fill="#9CBEEE" fill-opacity=".85"></rect>
+        <path d="M27.6 10.5h8.8v10.1h10.1v8.8H36.4v10.1h-8.8V29.4H17.5v-8.8h10.1z" fill="#FFFFFF"></path>
+      </svg>
+      <span><b>Med</b><i>Match</i></span>
+    </a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="index.html#how">How it works</a>
+      <a href="doctors.html" class="on">Browse doctors</a>
+      <a href="index.html#pricing">Pricing</a>
+      <a href="index.html#doctors">For doctors</a>
+    </nav>
+    <a class="btn btn-sm" href="index.html#join">Join the pilot</a>
+  </div>
+</header>
+
+<section class="browse-head">
+  <div class="wrap">
+    <h1>Doctors taking students</h1>
+    <p class="sub">Everyone here has already agreed to host. Filter by what you need, send one request, and we handle the rest.</p>
+    <div class="banner">
+      <span aria-hidden="true">●</span>
+      <p><strong>Demo data.</strong> These profiles are made up for our class demo. They are not real physicians and no request sent from this page reaches anyone. Our real roster is being recruited now.</p>
+    </div>
+  </div>
+</section>
+
+<section class="filters">
+  <div class="wrap">
+    <div class="filter-row">
+      <div class="search">
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <circle cx="9" cy="9" r="6.2" stroke="currentColor" stroke-width="2"></circle>
+          <path d="M13.6 13.6 18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+        </svg>
+        <label class="skip" for="q">Search doctors</label>
+        <input id="q" type="search" placeholder="Search by name, specialty or city">
+      </div>
+      <div class="sel">
+        <label class="skip" for="city">City</label>
+        <select id="city"><option value="">All cities</option></select>
+      </div>
+      <div class="sel">
+        <label class="skip" for="age">Your age</label>
+        <select id="age">
+          <option value="">Any age</option>
+          <option value="14">I am 14</option>
+          <option value="15">I am 15</option>
+          <option value="16">I am 16</option>
+          <option value="17">I am 17</option>
+          <option value="18">I am 18 or older</option>
+        </select>
+      </div>
+      <div class="sel">
+        <label class="skip" for="sort">Sort</label>
+        <select id="sort">
+          <option value="soon">Soonest available</option>
+          <option value="age">Lowest age minimum</option>
+          <option value="hours">Most hours</option>
+          <option value="name">Name</option>
+        </select>
+      </div>
+    </div>
+    <div class="chips" id="chips" role="group" aria-label="Filter by specialty"></div>
+  </div>
+</section>
+
+<main class="wrap" id="results">
+  <div class="result-line">
+    <p id="count">Loading</p>
+    <button class="chip" id="clear" type="button">Clear filters</button>
+  </div>
+  <div class="grid" id="grid"></div>
+</main>
+
+<!-- request match modal -->
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+  <div class="modal" id="modal">
+    <div id="modalForm">
+      <div class="modal-top">
+        <h2 id="modalTitle">Request a match</h2>
+        <button class="x" type="button" id="close" aria-label="Close">×</button>
+      </div>
+      <div class="modal-doc" id="modalDoc"></div>
+      <form id="request" novalidate>
+        <div class="field">
+          <label for="rName">Your name</label>
+          <input id="rName" type="text" autocomplete="name" required>
+        </div>
+        <div class="field">
+          <label for="rEmail">Email</label>
+          <input id="rEmail" type="email" autocomplete="email" required>
+        </div>
+        <div class="field">
+          <label for="rGrade">Grade</label>
+          <select id="rGrade">
+            <option>9th</option><option>10th</option><option selected>11th</option><option>12th</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="rWhy">Why this specialty? One or two sentences.</label>
+          <textarea id="rWhy" placeholder="Doctors read this, so keep it real and specific."></textarea>
+        </div>
+        <div class="escrow">
+          <span>Match fee, held in escrow</span>
+          <span id="rFee">$40</span>
+        </div>
+        <p class="tiny">Nothing is charged now. The fee is only taken once the shadowing is confirmed as completed. If the placement falls through you pay nothing.</p>
+        <button class="btn btn-block" type="submit">Send request</button>
+        <p class="form-note" id="rNote" role="status"></p>
+      </form>
+    </div>
+
+    <div id="modalDone" hidden>
+      <div class="done">
+        <div class="tick" aria-hidden="true"></div>
+        <h2>Request sent</h2>
+        <p id="doneMsg"></p>
+        <p class="tiny" style="margin-top:18px">Demo only. Nothing was actually sent.</p>
+        <button class="btn btn-block" type="button" id="done2" style="margin-top:24px">Back to doctors</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <a class="brand" href="index.html">
+      <svg class="mark" viewBox="0 0 64 50" aria-hidden="true">
+        <rect x="0" y="0" width="42" height="50" rx="17" fill="#4A79D8"></rect>
+        <rect x="22" y="0" width="42" height="50" rx="17" fill="#A8C6F0" fill-opacity=".85"></rect>
+        <path d="M27.6 10.5h8.8v10.1h10.1v8.8H36.4v10.1h-8.8V29.4H17.5v-8.8h10.1z" fill="#FFFFFF"></path>
+      </svg>
+      <span><b>Med</b><i>Match</i></span>
+    </a>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="index.html#how">How it works</a>
+      <a href="index.html#pricing">Pricing</a>
+      <a href="index.html#join">Join</a>
+    </nav>
+    <p>A student project in progress. Bay Area, 2026.</p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+<script src="doctors.js"></script>
+</body>
+</html>
