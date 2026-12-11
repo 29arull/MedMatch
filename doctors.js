@@ -426,36 +426,54 @@ var DOCTORS = [
     var name = document.getElementById('rName').value.trim();
     var email = document.getElementById('rEmail').value.trim();
 
-    /* Demo only. Saved in this browser so we can show the list during a
-       pitch. Point this at a real backend before launch. */
-    try {
-      var saved = JSON.parse(localStorage.getItem('medmatch_requests') || '[]');
-      saved.push({
-        doctor: current.name,
-        specialty: current.specialty,
-        session: chosen,
-        name: name,
-        email: email,
-        age: ageSel.value,
-        grade: document.getElementById('rGrade').value,
-        why: document.getElementById('rWhy').value.trim(),
-        fee: fee(current),
-        at: new Date().toISOString()
-      });
-      localStorage.setItem('medmatch_requests', JSON.stringify(saved));
-    } catch (err) { /* storage blocked, fine */ }
-
     /* a reference people can quote back at us */
     var code = 'MM-';
     for (var i = 0; i < 4; i++) code += 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[(Math.random() * 32) | 0];
-    refEl.textContent = code;
 
-    doneMsg.textContent = current.spots === 0
-      ? 'You are on the waitlist for ' + current.name + '. We will email you the moment a spot opens.'
-      : 'We have sent this to ' + current.name + '. They usually reply within ' +
-        current.days + (current.days === 1 ? ' day' : ' days') + '.';
+    var row = {
+      _subject: 'MedMatch match request · ' + current.name,
+      reference: code,
+      doctor: current.name,
+      specialty: current.specialty,
+      session: chosen,
+      name: name,
+      email: email,
+      age: ageSel.value,
+      grade: document.getElementById('rGrade').value,
+      why: document.getElementById('rWhy').value.trim(),
+      fee: fee(current),
+      at: new Date().toISOString()
+    };
 
-    goStep(4);
+    /* Keep a local copy too, so a dead network at a demo does not lose it. */
+    try {
+      var saved = JSON.parse(localStorage.getItem('medmatch_requests') || '[]');
+      saved.push(row);
+      localStorage.setItem('medmatch_requests', JSON.stringify(saved));
+    } catch (err) { /* storage blocked, fine */ }
+
+    var btn = this;
+    var label = btn.textContent;
+    var err = document.getElementById('confirmNote');
+    btn.disabled = true;
+    btn.textContent = 'Sending';
+    err.textContent = '';
+
+    window.medmatchSend(row).then(function () {
+      refEl.textContent = code;
+
+      doneMsg.textContent = current.spots === 0
+        ? 'You are on the waitlist for ' + current.name + '. We will email you the moment a spot opens.'
+        : 'We have sent this to ' + current.name + '. They usually reply within ' +
+          current.days + (current.days === 1 ? ' day' : ' days') + '.';
+
+      goStep(4);
+    }).catch(function () {
+      err.textContent = 'That did not send. Check your connection and try again, nothing was lost.';
+    }).then(function () {
+      btn.disabled = false;
+      btn.textContent = label;
+    });
   });
 
   render();

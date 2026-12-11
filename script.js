@@ -2,6 +2,24 @@
    Each block checks whether its elements exist, so this file is safe to
    include anywhere. */
 
+/* Where form submissions go. One Formspree form takes all three, and the
+   _subject line on each payload is how we tell them apart in the inbox.
+   To move to a different form, change this one string. */
+var FORMSPREE = 'https://formspree.io/f/mzegeaka';
+
+/* Posts a plain object and resolves only if Formspree accepted it.
+   doctors.js uses this too, so it hangs off window on purpose. */
+window.medmatchSend = function (payload) {
+  return fetch(FORMSPREE, {
+    method: 'POST',
+    headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload)
+  }).then(function (res) {
+    if (!res.ok) throw new Error('Formspree returned ' + res.status);
+    return res;
+  });
+};
+
 (function () {
   'use strict';
 
@@ -415,37 +433,37 @@
       var roleField = form.querySelector('input[name="role"]');
       var role = roleField ? roleField.value : 'student';
 
-      /* TODO before we collect real signups: point this at a form backend.
-         Formspree is the quickest. Make a free form, then replace the block
-         below with:
+      var row = { role: role, at: new Date().toISOString() };
+      new FormData(form).forEach(function (v, k) {
+        if (typeof v === 'string' && v.trim()) row[k] = v.trim();
+      });
+      row._subject = form.dataset.subject || 'MedMatch form';
 
-           fetch('https://formspree.io/f/YOUR_ID', {
-             method: 'POST',
-             headers: { 'Accept': 'application/json' },
-             body: new FormData(form)
-           }).then(done).catch(failed);
-
-         Until then nothing leaves the browser. Entries are kept in
-         localStorage so we can read them back during a demo. */
-
+      /* Keep a copy in this browser as well. If the network is down at a
+         demo we would rather have the entry here than nowhere. */
       try {
         var key = form.dataset.store || 'medmatch_entries';
         var saved = JSON.parse(localStorage.getItem(key) || '[]');
-        var row = { role: role, at: new Date().toISOString() };
-
-        new FormData(form).forEach(function (v, k) {
-          if (typeof v === 'string' && v.trim()) row[k] = v.trim();
-        });
-
         saved.push(row);
         localStorage.setItem(key, JSON.stringify(saved));
       } catch (err) { /* private browsing or storage blocked, carry on */ }
 
-      note.textContent = form.dataset['msg' + role.charAt(0).toUpperCase() + role.slice(1)]
-        || 'Got it. We will be in touch.';
+      var btn = form.querySelector('button[type="submit"]');
+      var label = btn ? btn.textContent : '';
+      if (btn) { btn.disabled = true; btn.textContent = 'Sending'; }
+      note.textContent = '';
 
-      form.reset();
-      if (form._setRole) form._setRole(role);
+      window.medmatchSend(row).then(function () {
+        note.textContent = form.dataset['msg' + role.charAt(0).toUpperCase() + role.slice(1)]
+          || 'Got it. We will be in touch.';
+        form.reset();
+        if (form._setRole) form._setRole(role);
+      }).catch(function () {
+        note.textContent = 'That did not send. Check your connection and try again, your details are not lost.';
+        note.classList.add('err');
+      }).then(function () {
+        if (btn) { btn.disabled = false; btn.textContent = label; }
+      });
     });
   });
 

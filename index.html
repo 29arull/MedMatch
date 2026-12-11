@@ -385,7 +385,7 @@
               <button type="button" class="tab" role="tab" aria-selected="false" data-role="know">I know a physician</button>
             </div>
 
-            <form class="form capture" id="refer" data-store="medmatch_doctors" data-msg-doctor="Thank you. One of us will email you in the next day or two, and it will be a real person, not a form letter." data-msg-know="This is the most useful thing anyone can send us. We will follow up with you first before we contact them." novalidate>
+            <form class="form capture" id="refer" data-store="medmatch_doctors" data-subject="MedMatch doctor lead" data-msg-doctor="Thank you. One of us will email you in the next day or two, and it will be a real person, not a form letter." data-msg-know="This is the most useful thing anyone can send us. We will follow up with you first before we contact them." novalidate>
               <div class="field">
                 <label for="dName">Your name</label>
                 <input id="dName" name="name" type="text" autocomplete="name" required>
@@ -435,7 +435,7 @@
         <button type="button" class="tab" role="tab" aria-selected="false" data-role="doctor">I'm a physician</button>
       </div>
 
-      <form class="form capture" id="signup" data-store="medmatch_signups" data-msg-student="You are on the list. We will reach out as soon as we have a doctor who fits." data-msg-doctor="Thanks. We will email you this week to set up a short call." novalidate>
+      <form class="form capture" id="signup" data-store="medmatch_signups" data-subject="MedMatch pilot signup" data-msg-student="You are on the list. We will reach out as soon as we have a doctor who fits." data-msg-doctor="Thanks. We will email you this week to set up a short call." novalidate>
         <div class="field">
           <label for="name">Name</label>
           <input id="name" name="name" type="text" autocomplete="name" required>
