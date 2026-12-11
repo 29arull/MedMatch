@@ -9,7 +9,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 50'%3E%3Crect width='42' height='50' rx='17' fill='%232E52A8'/%3E%3Crect x='22' width='42' height='50' rx='17' fill='%239CBEEE' fill-opacity='.85'/%3E%3Cpath d='M27.6 10.5h8.8v10.1h10.1v8.8H36.4v10.1h-8.8V29.4H17.5v-8.8h10.1z' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -372,7 +372,61 @@
           <p>We're testing a few options with physicians right now, including a share of the match fee. Tell us what would actually be worth it.</p>
         </article>
       </div>
-      <a class="btn btn-light" href="#join">Talk to us</a>
+      <div class="recruit">
+        <div class="split">
+          <h2>We need doctors more than we need students.</h2>
+          <p class="sub">There are a few thousand physicians in the Bay Area willing to host, and hundreds of thousands of students who want it. Supply is the whole problem, so recruiting is the whole job. If you are a doctor, or your parent is, or you shadowed someone once who was decent about it, that is the single most useful thing you can give us.</p>
+        </div>
+
+        <div class="recruit-grid">
+          <div class="tally">
+            <span class="tally-num" data-count="0">0</span>
+            <span class="tally-label">doctors confirmed</span>
+            <div class="tally-track"><span style="width:0%"></span></div>
+            <p class="tally-note">Pilot target is 5. Every one gets recruited in person, one office at a time. No shortcut exists, which is exactly why this is worth building.</p>
+          </div>
+
+          <div>
+            <div class="toggle" data-for="refer" role="tablist" aria-label="Who are you">
+              <button type="button" class="tab active" role="tab" aria-selected="true" data-role="doctor">I'm a physician</button>
+              <button type="button" class="tab" role="tab" aria-selected="false" data-role="know">I know a physician</button>
+            </div>
+
+            <form class="form capture" id="refer" data-store="medmatch_doctors" data-msg-doctor="Thank you. One of us will email you in the next day or two, and it will be a real person, not a form letter." data-msg-know="This is the most useful thing anyone can send us. We will follow up with you first before we contact them." novalidate>
+              <div class="field">
+                <label for="dName">Your name</label>
+                <input id="dName" name="name" type="text" autocomplete="name" required>
+              </div>
+              <div class="field">
+                <label for="dEmail">Your email</label>
+                <input id="dEmail" name="email" type="email" autocomplete="email" required>
+              </div>
+
+              <div class="field" data-only="doctor">
+                <label for="dSpec">Your specialty</label>
+                <input id="dSpec" name="specialty" type="text" placeholder="Cardiology, family medicine, anything">
+              </div>
+              <div class="field" data-only="doctor">
+                <label for="dCity">Where you practice</label>
+                <input id="dCity" name="city" type="text" placeholder="San Jose">
+              </div>
+
+              <div class="field hidden" data-only="know">
+                <label for="dWho">Their name, if you know it</label>
+                <input id="dWho" name="who" type="text" placeholder="Dr. somebody, or just the practice">
+              </div>
+              <div class="field hidden" data-only="know">
+                <label for="dHow">How you know them</label>
+                <input id="dHow" name="how" type="text" placeholder="My mom, family friend, I shadowed there last summer">
+              </div>
+
+              <input type="hidden" name="role" value="doctor">
+              <button class="btn btn-wide" type="submit">Send it</button>
+              <p class="form-note" role="status"></p>
+            </form>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -383,12 +437,12 @@
       <h2>We're matching our first students in the Bay Area.</h2>
       <p class="sub">Early placements are limited because every doctor is recruited by hand. Leave your email and we'll reach out.</p>
 
-      <div class="toggle" role="tablist" aria-label="Who are you">
+      <div class="toggle" data-for="signup" role="tablist" aria-label="Who are you">
         <button type="button" class="tab active" role="tab" aria-selected="true" data-role="student">I'm a student or parent</button>
         <button type="button" class="tab" role="tab" aria-selected="false" data-role="doctor">I'm a physician</button>
       </div>
 
-      <form class="form" id="signup" novalidate>
+      <form class="form capture" id="signup" data-store="medmatch_signups" data-msg-student="You are on the list. We will reach out as soon as we have a doctor who fits." data-msg-doctor="Thanks. We will email you this week to set up a short call." novalidate>
         <div class="field">
           <label for="name">Name</label>
           <input id="name" name="name" type="text" autocomplete="name" required>
@@ -413,9 +467,9 @@
           <label for="incentive">What would make hosting a student worth it?</label>
           <input id="incentive" name="incentive" type="text" placeholder="Be honest, this is the question we need answered">
         </div>
-        <input type="hidden" name="role" id="role" value="student">
+        <input type="hidden" name="role" value="student">
         <button class="btn btn-wide" type="submit">Send it</button>
-        <p class="form-note" id="formNote" role="status"></p>
+        <p class="form-note" role="status"></p>
       </form>
     </div>
   </section>

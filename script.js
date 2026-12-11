@@ -359,35 +359,45 @@
     counters.forEach(function (el) { el.textContent = '0'; counter.observe(el); });
   }
 
-  /* ---------- landing page: student / physician toggle ---------- */
+  /* ---------- the two capture forms ----------
+     Both the pilot signup and the doctor recruiting form work the same
+     way: a toggle on top picks who you are, that shows and hides the
+     fields that only apply to one of them, and the submit handler keeps
+     the entry in this browser. One set of code runs both. */
 
-  var tabs = document.querySelectorAll('.tab[data-role]');
-  var roleInput = document.getElementById('role');
+  /* each toggle names the form it drives with data-for */
+  document.querySelectorAll('.toggle[data-for]').forEach(function (group) {
+    var target = document.getElementById(group.dataset.for);
+    if (!target) return;
 
-  function setRole(role) {
-    tabs.forEach(function (tab) {
-      var on = tab.dataset.role === role;
-      tab.classList.toggle('active', on);
-      tab.setAttribute('aria-selected', on ? 'true' : 'false');
+    var groupTabs = group.querySelectorAll('.tab');
+
+    function setRole(role) {
+      groupTabs.forEach(function (tab) {
+        var on = tab.dataset.role === role;
+        tab.classList.toggle('active', on);
+        tab.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+
+      target.querySelectorAll('[data-only]').forEach(function (field) {
+        field.classList.toggle('hidden', field.dataset.only !== role);
+      });
+
+      var hidden = target.querySelector('input[name="role"]');
+      if (hidden) hidden.value = role;
+    }
+
+    groupTabs.forEach(function (tab) {
+      tab.addEventListener('click', function () { setRole(tab.dataset.role); });
     });
 
-    document.querySelectorAll('[data-only]').forEach(function (field) {
-      field.classList.toggle('hidden', field.dataset.only !== role);
-    });
-
-    if (roleInput) roleInput.value = role;
-  }
-
-  tabs.forEach(function (tab) {
-    tab.addEventListener('click', function () { setRole(tab.dataset.role); });
+    /* remember it so the submit handler can put the form back afterwards */
+    target._setRole = setRole;
   });
 
-  /* ---------- landing page: signup form ---------- */
+  document.querySelectorAll('form.capture').forEach(function (form) {
+    var note = form.querySelector('.form-note');
 
-  var form = document.getElementById('signup');
-  var note = document.getElementById('formNote');
-
-  if (form) {
     form.addEventListener('submit', function (e) {
       e.preventDefault();
 
@@ -402,6 +412,9 @@
 
       note.classList.remove('err');
 
+      var roleField = form.querySelector('input[name="role"]');
+      var role = roleField ? roleField.value : 'student';
+
       /* TODO before we collect real signups: point this at a form backend.
          Formspree is the quickest. Make a free form, then replace the block
          below with:
@@ -412,30 +425,29 @@
              body: new FormData(form)
            }).then(done).catch(failed);
 
-         Until then nothing leaves the browser. Signups are kept in
-         localStorage so we can check them during a demo by running
-         JSON.parse(localStorage.getItem('medmatch_signups')) in the console. */
+         Until then nothing leaves the browser. Entries are kept in
+         localStorage so we can read them back during a demo. */
 
       try {
-        var saved = JSON.parse(localStorage.getItem('medmatch_signups') || '[]');
-        saved.push({
-          role: roleInput ? roleInput.value : 'student',
-          name: name,
-          email: email,
-          at: new Date().toISOString()
+        var key = form.dataset.store || 'medmatch_entries';
+        var saved = JSON.parse(localStorage.getItem(key) || '[]');
+        var row = { role: role, at: new Date().toISOString() };
+
+        new FormData(form).forEach(function (v, k) {
+          if (typeof v === 'string' && v.trim()) row[k] = v.trim();
         });
-        localStorage.setItem('medmatch_signups', JSON.stringify(saved));
+
+        saved.push(row);
+        localStorage.setItem(key, JSON.stringify(saved));
       } catch (err) { /* private browsing or storage blocked, carry on */ }
 
-      var role = roleInput ? roleInput.value : 'student';
-      note.textContent = role === 'doctor'
-        ? 'Thanks. We will email you this week to set up a short call.'
-        : 'You are on the list. We will reach out as soon as we have a doctor who fits.';
+      note.textContent = form.dataset['msg' + role.charAt(0).toUpperCase() + role.slice(1)]
+        || 'Got it. We will be in touch.';
 
       form.reset();
-      setRole(role);
+      if (form._setRole) form._setRole(role);
     });
-  }
+  });
 
   /* ---------- landing page: grow the survey bars on scroll ---------- */
 
