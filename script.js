@@ -42,6 +42,222 @@
     reveals.forEach(function (el) { el.classList.add('in'); });
   }
 
+  /* ---------- hero: the matching network ----------
+     Dots drift slowly. Every so often two of them connect, hold, then
+     let go. It is the product in one picture, and it sits far enough
+     back that it never fights the headline. */
+
+  var net = document.getElementById('net');
+
+  if (net && net.getContext) {
+    var ctx = net.getContext('2d');
+    var hero = net.parentElement;
+    var nodes = [];
+    var links = [];
+    var W = 0, H = 0, dpr = 1;
+    var running = false;
+    var last = 0;
+    var spawnIn = 400;
+
+    function sizeCanvas() {
+      dpr = Math.min(2, window.devicePixelRatio || 1);
+      W = hero.offsetWidth;
+      H = hero.offsetHeight;
+      net.width = Math.round(W * dpr);
+      net.height = Math.round(H * dpr);
+      net.style.width = W + 'px';
+      net.style.height = H + 'px';
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function seed() {
+      nodes = [];
+      var count = W < 760 ? 14 : 24;
+      for (var i = 0; i < count; i++) {
+        nodes.push({
+          x: Math.random() * W,
+          y: Math.random() * H,
+          vx: (Math.random() - 0.5) * 0.12,
+          vy: (Math.random() - 0.5) * 0.12,
+          r: 1.8 + Math.random() * 1.6,
+          busy: 0
+        });
+      }
+    }
+
+    function spawnLink() {
+      if (nodes.length < 2) return;
+
+      var tries = 24;
+      while (tries--) {
+        var a = nodes[(Math.random() * nodes.length) | 0];
+        var b = nodes[(Math.random() * nodes.length) | 0];
+        if (a === b || a.busy || b.busy) continue;
+
+        var d = Math.hypot(a.x - b.x, a.y - b.y);
+        if (d < 130 || d > 420) continue;
+
+        a.busy = b.busy = 1;
+        links.push({ a: a, b: b, t: 0 });
+        return;
+      }
+    }
+
+    function draw(dt) {
+      ctx.clearRect(0, 0, W, H);
+
+      /* drift, bouncing gently off the edges */
+      nodes.forEach(function (n) {
+        n.x += n.vx * dt * 0.06;
+        n.y += n.vy * dt * 0.06;
+        if (n.x < 0 || n.x > W) n.vx *= -1;
+        if (n.y < 0 || n.y > H) n.vy *= -1;
+      });
+
+      /* links: grow for 700ms, hold for 1400, fade for 700 */
+      for (var i = links.length - 1; i >= 0; i--) {
+        var l = links[i];
+        l.t += dt;
+
+        var grow = Math.min(1, l.t / 700);
+        var alpha = l.t < 2100 ? 1 : Math.max(0, 1 - (l.t - 2100) / 700);
+
+        if (l.t > 2800) {
+          l.a.busy = l.b.busy = 0;
+          links.splice(i, 1);
+          continue;
+        }
+
+        var ease = 1 - Math.pow(1 - grow, 3);
+        var x2 = l.a.x + (l.b.x - l.a.x) * ease;
+        var y2 = l.a.y + (l.b.y - l.a.y) * ease;
+
+        ctx.strokeStyle = 'rgba(46, 82, 168, ' + (0.26 * alpha).toFixed(3) + ')';
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.moveTo(l.a.x, l.a.y);
+        ctx.lineTo(x2, y2);
+        ctx.stroke();
+
+        /* the dot travelling along the line while it forms */
+        if (grow < 1) {
+          ctx.fillStyle = 'rgba(46, 82, 168, ' + (0.5 * alpha).toFixed(3) + ')';
+          ctx.beginPath();
+          ctx.arc(x2, y2, 2.6, 0, 6.2832);
+          ctx.fill();
+        } else {
+          /* halo on both ends once they are connected */
+          [l.a, l.b].forEach(function (n) {
+            ctx.strokeStyle = 'rgba(46, 82, 168, ' + (0.3 * alpha).toFixed(3) + ')';
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.arc(n.x, n.y, n.r + 5, 0, 6.2832);
+            ctx.stroke();
+          });
+        }
+      }
+
+      /* the dots themselves */
+      nodes.forEach(function (n) {
+        ctx.fillStyle = n.busy ? 'rgba(46, 82, 168, .55)' : 'rgba(46, 82, 168, .26)';
+        ctx.beginPath();
+        ctx.arc(n.x, n.y, n.r, 0, 6.2832);
+        ctx.fill();
+      });
+    }
+
+    function loop(now) {
+      if (!running) return;
+      var dt = Math.min(48, now - (last || now));
+      last = now;
+
+      spawnIn -= dt;
+      if (spawnIn <= 0 && links.length < 5) {
+        spawnLink();
+        spawnIn = 600 + Math.random() * 700;
+      }
+
+      draw(dt);
+      requestAnimationFrame(loop);
+    }
+
+    sizeCanvas();
+    seed();
+
+    if (reduced) {
+      /* one still frame, a few connections already made */
+      for (var k = 0; k < 4; k++) spawnLink();
+      links.forEach(function (l) { l.t = 1200; });
+      draw(0);
+    } else {
+      var heroWatch = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting && !running) {
+            running = true; last = 0;
+            requestAnimationFrame(loop);
+          } else if (!e.isIntersecting) {
+            running = false;
+          }
+        });
+      }, { threshold: 0 });
+
+      heroWatch.observe(hero);
+    }
+
+    var resizeTimer;
+    window.addEventListener('resize', function () {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(function () {
+        sizeCanvas();
+        seed();
+        links = [];
+      }, 180);
+    }, { passive: true });
+  }
+
+  /* ---------- statement section: words light up as you scroll ---------- */
+
+  var sayText = document.getElementById('sayText');
+  var sayWords = [];
+
+  if (sayText) {
+    var keys = (sayText.dataset.key || '').split(',');
+
+    sayWords = sayText.textContent.trim().split(/\s+/).map(function (word) {
+      var span = document.createElement('span');
+      span.className = 'w';
+      /* a couple of words carry the point, so they land in accent */
+      if (keys.some(function (k) { return k && word.toLowerCase().indexOf(k) === 0; })) {
+        span.className += ' key';
+      }
+      span.textContent = word;
+      return span;
+    });
+
+    sayText.textContent = '';
+    sayWords.forEach(function (span, i) {
+      sayText.appendChild(span);
+      if (i < sayWords.length - 1) sayText.appendChild(document.createTextNode(' '));
+    });
+  }
+
+  /* ---------- light that follows the cursor across cards ---------- */
+
+  if (!reduced && window.matchMedia('(hover: hover)').matches) {
+    document.addEventListener('pointermove', function (e) {
+      var card = e.target.closest && e.target.closest('.card, .doc, .hero-card, .price, .chart');
+      if (!card) return;
+      var r = card.getBoundingClientRect();
+      card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    }, { passive: true });
+
+    document.addEventListener('pointerout', function (e) {
+      var card = e.target.closest && e.target.closest('.card, .doc, .hero-card, .price, .chart');
+      if (card) card.style.removeProperty('--my');
+    }, { passive: true });
+  }
+
   /* ---------- scroll driven effects, all in one rAF loop ----------
      One listener, one frame of work. Doing these in separate scroll
      handlers makes the page stutter. */
@@ -72,6 +288,17 @@
       });
     }
 
+    /* statement section: light the words up as it scrolls past */
+    if (sayWords.length) {
+      var say = document.getElementById('say');
+      var sr = say.getBoundingClientRect();
+      var span = say.offsetHeight - window.innerHeight;
+      var p = span > 0 ? Math.min(1, Math.max(0, -sr.top / span)) : 0;
+      var lit = Math.round(p * 1.35 * sayWords.length);
+
+      sayWords.forEach(function (w, i) { w.classList.toggle('lit', i < lit); });
+    }
+
     /* which step of "how it works" is in the reading zone */
     if (steps.length) {
       var line = window.innerHeight * 0.52;
@@ -97,7 +324,7 @@
     requestAnimationFrame(frame);
   }
 
-  if (progressFill || steps.length || blobs.length) {
+  if (progressFill || steps.length || blobs.length || sayWords.length) {
     window.addEventListener('scroll', onScrollFrame, { passive: true });
     window.addEventListener('resize', onScrollFrame, { passive: true });
     frame();

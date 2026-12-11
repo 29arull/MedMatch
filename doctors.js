@@ -127,7 +127,7 @@ var DOCTORS = [
       return;
     }
 
-    list.forEach(function (d) {
+    list.forEach(function (d, i) {
       var s = statusOf(d);
       var card = document.createElement('article');
       card.className = 'doc' + (d.spots === 0 ? ' full' : '');
@@ -157,6 +157,10 @@ var DOCTORS = [
       btn.textContent = d.spots === 0 ? 'Join waitlist' : 'Request match';
       btn.addEventListener('click', function () { openModal(d); });
       card.appendChild(btn);
+
+      /* cards fade up one after another as the list redraws */
+      card.style.animation = 'rise .5s cubic-bezier(.22,.8,.3,1) both';
+      card.style.animationDelay = Math.min(i * 45, 400) + 'ms';
 
       grid.appendChild(card);
     });

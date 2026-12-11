@@ -417,6 +417,114 @@ details:first-of-type { margin-top: 36px; }
 .footer-links a:hover { color: #FFF; }
 
 /* =========================================================
+   TEXTURE AND POLISH
+   ========================================================= */
+
+/* a very faint film grain over everything, so flat fills read
+   as paper rather than as a screenshot */
+
+body::after {
+  content: "";
+  position: fixed; inset: 0;
+  pointer-events: none; z-index: 200;
+  opacity: .03;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* gradient on the phrase that carries the headline */
+
+.grad { color: var(--accent); }
+
+@supports (-webkit-background-clip: text) {
+  .grad {
+    background-image: linear-gradient(100deg, #2E52A8 0%, #4873CE 40%, #5B86DB 62%, #2E52A8 100%);
+    background-size: 220% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: shift 9s ease-in-out infinite;
+  }
+}
+
+@keyframes shift { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+
+/* primary buttons get a little depth */
+
+.btn { background-image: linear-gradient(135deg, #2E52A8, #3A63BE); }
+.btn:hover { background-image: linear-gradient(135deg, #223F84, #2E52A8); }
+.btn-ghost, .btn-light { background-image: none; }
+
+/* cards pick up a soft light that follows the cursor */
+
+.card, .doc, .hero-card, .price, .chart {
+  background-image: radial-gradient(320px circle at var(--mx, 50%) var(--my, -60%),
+    rgba(46, 82, 168, .07), transparent 62%);
+}
+
+.section.dark .card {
+  background-image: radial-gradient(320px circle at var(--mx, 50%) var(--my, -60%),
+    rgba(143, 180, 240, .12), transparent 62%);
+}
+
+/* ---------- the scrolling specialty band ---------- */
+
+.marquee {
+  overflow: hidden;
+  background: var(--white);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: 15px 0;
+  --fade: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
+  -webkit-mask-image: var(--fade);
+  mask-image: var(--fade);
+}
+
+.track { display: flex; width: max-content; animation: slide 42s linear infinite; }
+
+.track span {
+  padding-right: 46px;
+  font-size: 15px; font-weight: 500;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.track b { color: var(--accent-mid); font-weight: 400; padding: 0 46px 0 0; }
+
+@keyframes slide { to { transform: translateX(-50%); } }
+
+/* ---------- the statement section ---------- */
+
+.say { background: var(--ground); color: #FFF; height: 230vh; position: relative; }
+
+.say-inner { position: sticky; top: 0; height: 100vh; display: flex; align-items: center; }
+
+.say-text {
+  font-family: var(--display);
+  font-size: clamp(30px, 4.3vw, 58px);
+  font-weight: 600;
+  line-height: 1.22;
+  letter-spacing: -0.025em;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.say-text .w { color: rgba(255, 255, 255, .15); transition: color .3s ease; }
+.say-text .w.lit { color: #FFFFFF; }
+.say-text .w.key.lit { color: var(--accent-light); }
+
+.say-mark {
+  position: absolute; left: 50%; bottom: 7vh;
+  transform: translateX(-50%);
+  width: 40px; height: 31px;
+  opacity: .5;
+}
+
+/* ---------- hero network canvas ---------- */
+
+.net { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+
+/* =========================================================
    SCROLL CHOREOGRAPHY
    Everything below only applies when JS is running, so nothing
    is ever stuck invisible for someone with scripts off.
@@ -794,6 +902,9 @@ details:first-of-type { margin-top: 36px; }
   .pstep { min-height: 0; padding: 26px 0 26px 62px; opacity: 1; }
   .pstep .num { top: 26px; margin-top: 0; }
   .pstep h3 { font-size: 22px; }
+
+  .say { height: 170vh; }
+  .net { opacity: .5; }
 }
 
 @media (max-width: 680px) {
@@ -819,4 +930,9 @@ details:first-of-type { margin-top: 36px; }
   .panels { height: auto; }
   .panel { position: static; margin-bottom: 14px; }
   .blob { display: none; }
+  .track { animation: none; }
+  .say { height: auto; }
+  .say-inner { position: static; height: auto; padding: 100px 0; }
+  .say-text .w { color: #FFFFFF; }
+  .grad { animation: none; }
 }

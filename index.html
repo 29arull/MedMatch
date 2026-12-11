@@ -45,10 +45,11 @@
   <section class="hero" id="top">
     <div class="blob b1" data-depth="0.18" aria-hidden="true"></div>
     <div class="blob b2" data-depth="-0.1" aria-hidden="true"></div>
+    <canvas class="net" id="net" aria-hidden="true"></canvas>
     <div class="wrap hero-grid">
       <div class="hero-copy">
         <p class="pill"><span class="ping" aria-hidden="true"></span> Bay Area pilot, now recruiting</p>
-        <h1>Shadowing shouldn't depend on who your parents know.</h1>
+        <h1>Shadowing shouldn't depend on <span class="grad">who your parents know</span>.</h1>
         <p class="lead">Every doctor on MedMatch has already agreed to host a student. You're not sending another cold email into a void. You're getting introduced to someone who already said yes.</p>
         <div class="row">
           <a class="btn" href="doctors.html">Browse doctors</a>
@@ -92,6 +93,14 @@
       <div><strong data-count="0">0</strong><span>cold emails a student has to send</span></div>
     </div>
   </section>
+
+  <!-- scrolling specialty band -->
+  <div class="marquee" aria-hidden="true">
+    <div class="track">
+      <span>Cardiology <b>·</b> Pediatrics <b>·</b> Family Medicine <b>·</b> Dermatology <b>·</b> Orthopedics <b>·</b> Neurology <b>·</b> Internal Medicine <b>·</b> Emergency Medicine <b>·</b> Obstetrics <b>·</b> Psychiatry <b>·</b> Radiology <b>·</b> Anesthesiology <b>·</b></span>
+      <span>Cardiology <b>·</b> Pediatrics <b>·</b> Family Medicine <b>·</b> Dermatology <b>·</b> Orthopedics <b>·</b> Neurology <b>·</b> Internal Medicine <b>·</b> Emergency Medicine <b>·</b> Obstetrics <b>·</b> Psychiatry <b>·</b> Radiology <b>·</b> Anesthesiology <b>·</b></span>
+    </div>
+  </div>
 
   <!-- problem -->
   <section class="section" id="problem">
@@ -196,6 +205,18 @@
       </ol>
 
     </div>
+  </section>
+
+  <!-- statement -->
+  <section class="say" id="say">
+    <div class="say-inner">
+      <p class="say-text" id="sayText" data-key="favor,ask">Right now, getting into a clinic is a favor you have to already deserve. We are turning it into something any student can simply ask for.</p>
+    </div>
+    <svg class="say-mark" viewBox="0 0 64 50" aria-hidden="true">
+      <rect x="0" y="0" width="42" height="50" rx="17" fill="#4A79D8"></rect>
+      <rect x="22" y="0" width="42" height="50" rx="17" fill="#A8C6F0" fill-opacity=".85"></rect>
+      <path d="M27.6 10.5h8.8v10.1h10.1v8.8H36.4v10.1h-8.8V29.4H17.5v-8.8h10.1z" fill="#FFFFFF"></path>
+    </svg>
   </section>
 
   <!-- browse teaser -->
