@@ -9,7 +9,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 50'%3E%3Crect width='42' height='50' rx='17' fill='%232E52A8'/%3E%3Crect x='22' width='42' height='50' rx='17' fill='%239CBEEE' fill-opacity='.85'/%3E%3Cpath d='M27.6 10.5h8.8v10.1h10.1v8.8H36.4v10.1h-8.8V29.4H17.5v-8.8h10.1z' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -46,19 +46,23 @@
     <div class="blob b1" data-depth="0.18" aria-hidden="true"></div>
     <div class="blob b2" data-depth="-0.1" aria-hidden="true"></div>
     <canvas class="net" id="net" aria-hidden="true"></canvas>
-    <div class="wrap hero-grid">
+    <div class="wrap">
       <div class="hero-copy">
         <p class="pill"><span class="ping" aria-hidden="true"></span> Bay Area pilot, now recruiting</p>
         <h1>Shadowing shouldn't depend on <span class="grad">who your parents know</span>.</h1>
-        <p class="lead">Every doctor on MedMatch has already agreed to host a student. You're not sending another cold email into a void. You're getting introduced to someone who already said yes.</p>
-        <div class="row">
-          <a class="btn" href="doctors.html">Browse doctors</a>
-          <a class="btn btn-ghost" href="#doctors">I'm a physician</a>
-        </div>
-        <p class="fineprint">You're only charged after the shadowing actually happens.</p>
       </div>
 
-      <div class="hero-card" aria-label="Example match">
+      <div class="hero-under">
+        <div>
+          <p class="lead">Every doctor on MedMatch has already agreed to host a student. You're not sending another cold email into a void. You're getting introduced to someone who already said yes.</p>
+          <div class="row">
+            <a class="btn" href="doctors.html">Browse doctors</a>
+            <a class="btn btn-ghost" href="#doctors">I'm a physician</a>
+          </div>
+          <p class="fineprint">You're only charged after the shadowing actually happens.</p>
+        </div>
+
+        <div class="hero-card" aria-label="Example match">
         <div class="card-top">
           <span class="dot"></span>
           <span class="card-label">MATCH CONFIRMED</span>
@@ -80,7 +84,8 @@
           <span>Fee held in escrow</span>
           <strong>$40</strong>
         </div>
-        <p class="card-note">Sample match. Not a real placement.</p>
+          <p class="card-note">Sample match. Not a real placement.</p>
+        </div>
       </div>
     </div>
   </section>
@@ -103,9 +108,9 @@
   </div>
 
   <!-- problem -->
-  <section class="section" id="problem">
+  <section class="section flush" id="problem">
     <div class="wrap reveal">
-      <p class="eyebrow">THE PROBLEM</p>
+      <p class="eyebrow"><span class="snum">01</span> The problem</p>
       <h2>Finding programs was never the hard part.</h2>
       <p class="sub">Students can already find listings. What they can't do is get a doctor to say yes.</p>
       <div class="cards three">
@@ -130,7 +135,7 @@
     <div class="wrap pin-grid">
 
       <div class="pin-left">
-        <p class="eyebrow">HOW IT WORKS</p>
+        <p class="eyebrow"><span class="snum">02</span> How it works</p>
         <h2>We do the hard part before you show up.</h2>
         <p class="sub">Four steps, and three of them are ours.</p>
 
@@ -222,7 +227,7 @@
   <!-- browse teaser -->
   <section class="section" id="browse">
     <div class="wrap reveal">
-      <p class="eyebrow">THE ROSTER</p>
+      <p class="eyebrow"><span class="snum">03</span> The roster</p>
       <h2>See who's taking students right now.</h2>
       <p class="sub">Filter by specialty, city, your age and how far out you can go. Send one request and we take it from there.</p>
       <div class="cards three">
@@ -270,7 +275,7 @@
   <!-- proof -->
   <section class="section alt" id="proof">
     <div class="wrap reveal">
-      <p class="eyebrow">WHAT WE LEARNED</p>
+      <p class="eyebrow"><span class="snum">04</span> What we learned</p>
       <h2>We asked 40 people what actually matters.</h2>
       <p class="sub">A Kano survey across 13 features. The results changed what we built first. Importance is scored out of 4.</p>
 
@@ -300,7 +305,7 @@
   <!-- comparison -->
   <section class="section">
     <div class="wrap reveal">
-      <p class="eyebrow">THE DIFFERENCE</p>
+      <p class="eyebrow"><span class="snum">05</span> The difference</p>
       <h2>Everyone else hands you a list and wishes you luck.</h2>
       <div class="table-wrap">
         <table>
@@ -328,7 +333,7 @@
   <!-- pricing -->
   <section class="section alt" id="pricing">
     <div class="wrap narrow reveal">
-      <p class="eyebrow">PRICING</p>
+      <p class="eyebrow"><span class="snum">06</span> Pricing</p>
       <h2>You pay after the shadowing happens. Not before.</h2>
       <div class="price">
         <div class="price-head">
@@ -350,7 +355,7 @@
   <!-- doctors -->
   <section class="section dark" id="doctors">
     <div class="wrap reveal">
-      <p class="eyebrow">FOR PHYSICIANS</p>
+      <p class="eyebrow"><span class="snum">07</span> For physicians</p>
       <h2>Hosting a student shouldn't cost you an afternoon of admin.</h2>
       <p class="sub">We screen the student, match on your terms, and keep the paperwork off your desk. You set the age minimum, the dates and how many hours.</p>
       <div class="cards three">
@@ -374,7 +379,7 @@
   <!-- join -->
   <section class="section" id="join">
     <div class="wrap narrow reveal">
-      <p class="eyebrow">JOIN THE PILOT</p>
+      <p class="eyebrow"><span class="snum">08</span> Join the pilot</p>
       <h2>We're matching our first students in the Bay Area.</h2>
       <p class="sub">Early placements are limited because every doctor is recruited by hand. Leave your email and we'll reach out.</p>
 
@@ -418,7 +423,7 @@
   <!-- faq -->
   <section class="section alt">
     <div class="wrap narrow reveal">
-      <p class="eyebrow">QUESTIONS</p>
+      <p class="eyebrow"><span class="snum">09</span> Questions</p>
       <h2>Straight answers</h2>
       <details>
         <summary>Is this just a list of programs?</summary>
