@@ -105,12 +105,30 @@
 <!-- request match modal -->
 <div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
   <div class="modal" id="modal">
-    <div id="modalForm">
-      <div class="modal-top">
-        <h2 id="modalTitle">Request a match</h2>
-        <button class="x" type="button" id="close" aria-label="Close">×</button>
-      </div>
-      <div class="modal-doc" id="modalDoc"></div>
+
+    <div class="modal-top">
+      <h2 id="modalTitle">Request a match</h2>
+      <button class="x" type="button" id="close" aria-label="Close">&times;</button>
+    </div>
+
+    <div class="modal-doc" id="modalDoc"></div>
+
+    <ol class="stepbar" id="stepbar">
+      <li class="on"><span>1</span>Session</li>
+      <li><span>2</span>About you</li>
+      <li><span>3</span>Confirm</li>
+    </ol>
+
+    <!-- step 1, pick a session -->
+    <section class="step" data-step="1">
+      <p class="step-hint" id="whenHint"></p>
+      <div class="slots" id="slots"></div>
+      <p class="form-note err" id="slotNote" role="status"></p>
+      <button class="btn btn-block" type="button" id="toStep2">Continue</button>
+    </section>
+
+    <!-- step 2, about you -->
+    <section class="step" data-step="2" hidden>
       <form id="request" novalidate>
         <div class="field">
           <label for="rName">Your name</label>
@@ -120,35 +138,72 @@
           <label for="rEmail">Email</label>
           <input id="rEmail" type="email" autocomplete="email" required>
         </div>
-        <div class="field">
-          <label for="rGrade">Grade</label>
-          <select id="rGrade">
-            <option>9th</option><option>10th</option><option selected>11th</option><option>12th</option>
-          </select>
+        <div class="two-up">
+          <div class="field">
+            <label for="rAge">Your age</label>
+            <select id="rAge">
+              <option value="">Select</option>
+              <option>14</option><option>15</option><option>16</option>
+              <option>17</option><option>18</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="rGrade">Grade</label>
+            <select id="rGrade">
+              <option>9th</option><option>10th</option><option selected>11th</option><option>12th</option>
+            </select>
+          </div>
         </div>
+        <p class="elig" id="elig" hidden></p>
         <div class="field">
           <label for="rWhy">Why this specialty? One or two sentences.</label>
           <textarea id="rWhy" placeholder="Doctors read this, so keep it real and specific."></textarea>
         </div>
-        <div class="escrow">
-          <span>Match fee, held in escrow</span>
-          <span id="rFee">$40</span>
-        </div>
-        <p class="tiny">Nothing is charged now. The fee is only taken once the shadowing is confirmed as completed. If the placement falls through you pay nothing.</p>
-        <button class="btn btn-block" type="submit">Send request</button>
-        <p class="form-note" id="rNote" role="status"></p>
       </form>
-    </div>
+      <p class="form-note" id="rNote" role="status"></p>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" type="button" data-back="1">Back</button>
+        <button class="btn" type="button" id="toStep3">Review</button>
+      </div>
+    </section>
 
-    <div id="modalDone" hidden>
+    <!-- step 3, confirm -->
+    <section class="step" data-step="3" hidden>
+      <div class="review" id="review"></div>
+
+      <p class="step-hint">How the fee works</p>
+      <ol class="timeline">
+        <li><b>Now</b>Request goes to the doctor. Nothing is charged.</li>
+        <li><b>On confirmation</b>The fee is held in escrow. Still not charged.</li>
+        <li><b>After you shadow</b>Hours are logged and the fee releases. If the session never happens, it goes back.</li>
+      </ol>
+
+      <div class="modal-actions">
+        <button class="btn btn-ghost" type="button" data-back="2">Back</button>
+        <button class="btn" type="button" id="confirm">Send request</button>
+      </div>
+    </section>
+
+    <!-- done -->
+    <section class="step" data-step="4" hidden>
       <div class="done">
         <div class="tick" aria-hidden="true"></div>
-        <h2>Request sent</h2>
+        <p class="ref-label">Reference</p>
+        <p class="ref" id="ref"></p>
         <p id="doneMsg"></p>
-        <p class="tiny" style="margin-top:18px">Demo only. Nothing was actually sent.</p>
-        <button class="btn btn-block" type="button" id="done2" style="margin-top:24px">Back to doctors</button>
+
+        <p class="step-hint">What happens next</p>
+        <ol class="timeline">
+          <li><b>Today</b>We check your details and pass the request on.</li>
+          <li><b>Within a few days</b>The doctor accepts or suggests another date.</li>
+          <li><b>Before you go</b>Two forms land in your inbox to sign.</li>
+        </ol>
+
+        <p class="tiny">Demo only. Nothing was actually sent.</p>
+        <button class="btn btn-block" type="button" id="done2">Back to doctors</button>
       </div>
-    </div>
+    </section>
+
   </div>
 </div>
 

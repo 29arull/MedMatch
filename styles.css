@@ -996,3 +996,169 @@ details p { color: var(--muted); margin-top: 14px; max-width: 70ch; }
   .say-inner { position: static; height: auto; padding: 110px 0; }
   .say-text .w { color: var(--paper); }
 }
+
+/* =========================================================
+   THE MULTI STEP REQUEST FLOW
+   ========================================================= */
+
+.modal-fee {
+  margin-left: auto;
+  font-family: var(--display);
+  font-size: 26px; font-weight: 700; letter-spacing: -0.03em;
+  color: var(--accent);
+}
+
+/* step indicator */
+
+.stepbar[hidden] { display: none; }
+
+.stepbar {
+  display: flex; gap: 0; list-style: none;
+  margin: 24px 0 28px; padding: 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.stepbar li {
+  display: flex; align-items: center; gap: 9px;
+  flex: 1;
+  padding: 0 0 14px;
+  font-family: var(--mono);
+  font-size: 11.5px; letter-spacing: .07em; text-transform: uppercase;
+  color: var(--muted);
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+}
+
+.stepbar li span {
+  width: 21px; height: 21px; flex: none;
+  border: 1px solid var(--rule); border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px;
+}
+
+.stepbar li.on { color: var(--ink); border-bottom-color: var(--mark); }
+.stepbar li.on span { background: var(--mark); border-color: var(--mark); color: var(--paper); }
+.stepbar li.done span { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+
+.step-hint {
+  font-family: var(--mono);
+  font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase;
+  color: var(--muted);
+  margin: 26px 0 14px;
+}
+
+.step > .step-hint:first-child { margin-top: 0; }
+
+/* session picker */
+
+.slots { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+.slot {
+  position: relative;
+  text-align: left;
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  padding: 14px 16px;
+  cursor: pointer;
+  font-family: var(--sans);
+  transition: border-color .15s ease, background .15s ease;
+}
+
+.slot:hover { border-color: var(--ink); }
+
+.slot.on { border-color: var(--accent); background: var(--accent-soft); box-shadow: inset 0 0 0 1px var(--accent); }
+
+.slot strong { display: block; font-size: 16px; font-weight: 600; }
+.slot span { display: block; font-family: var(--mono); font-size: 11px; letter-spacing: .05em; color: var(--muted); margin-top: 4px; }
+
+.slot em {
+  position: absolute; top: 12px; right: 14px;
+  font-family: var(--mono); font-style: normal;
+  font-size: 10px; letter-spacing: .08em; text-transform: uppercase;
+  color: var(--mark);
+}
+
+.slot.on span { color: var(--accent); }
+
+/* two fields side by side */
+
+.two-up { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+
+/* live eligibility line */
+
+.elig {
+  font-size: 14px;
+  padding: 12px 14px;
+  margin-top: 16px;
+  border-left: 2px solid var(--good);
+  background: rgba(28, 111, 82, .06);
+  color: var(--ink);
+}
+
+.elig.no { border-left-color: var(--mark); background: rgba(180, 81, 44, .07); }
+
+/* review list */
+
+.review { border-top: 1px solid var(--ink); margin-bottom: 4px; }
+
+.rev-row {
+  display: flex; justify-content: space-between; gap: 20px;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--rule-soft);
+  font-size: 15px;
+}
+
+.rev-row span { font-family: var(--mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.rev-row strong { font-weight: 500; text-align: right; }
+.rev-row strong.yes { color: var(--good); }
+
+/* the escrow and next steps timeline */
+
+.timeline { list-style: none; margin: 0; padding: 0; }
+
+.timeline li {
+  position: relative;
+  padding: 0 0 20px 26px;
+  font-size: 15px;
+  color: var(--muted);
+  border-left: 1px solid var(--rule);
+  margin-left: 4px;
+}
+
+.timeline li:last-child { border-left-color: transparent; padding-bottom: 4px; }
+
+.timeline li::before {
+  content: ""; position: absolute; left: -4.5px; top: 6px;
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--paper); border: 1px solid var(--accent);
+}
+
+.timeline li b {
+  display: block;
+  font-family: var(--mono); font-weight: 400;
+  font-size: 11px; letter-spacing: .08em; text-transform: uppercase;
+  color: var(--ink);
+  margin-bottom: 3px;
+}
+
+/* actions row */
+
+.modal-actions { display: flex; gap: 10px; margin-top: 26px; }
+.modal-actions .btn { flex: 1; justify-content: center; }
+.modal-actions .btn-ghost { flex: 0 0 auto; }
+
+.step > .btn-block { margin-top: 22px; }
+
+/* confirmation */
+
+.ref-label { font-family: var(--mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-top: 22px; }
+.ref { font-family: var(--mono); font-size: 27px; letter-spacing: .06em; color: var(--mark); margin-top: 4px; }
+.done .timeline { margin-top: 2px; }
+.done .tiny { margin-top: 22px; }
+
+@media (max-width: 680px) {
+  .slots, .two-up { grid-template-columns: 1fr; }
+  .stepbar li { font-size: 10px; gap: 6px; }
+  .modal-fee { font-size: 21px; }
+}
