@@ -1162,3 +1162,87 @@ details p { color: var(--muted); margin-top: 14px; max-width: 70ch; }
   .stepbar li { font-size: 10px; gap: 6px; }
   .modal-fee { font-size: 21px; }
 }
+
+/* =========================================================
+   LOGO ARTWORK AND BACKGROUND TEXTURE
+   ========================================================= */
+
+/* the mark is the supplied artwork, not a redraw */
+
+img.mark { width: 36px; height: 26px; flex: none; object-fit: contain; }
+img.say-mark {
+  position: absolute; left: 50%; bottom: 7vh;
+  transform: translateX(-50%);
+  width: 42px; height: 30px; object-fit: contain;
+  opacity: .5;
+}
+
+/* a very large, very faint one bleeding off the dark section */
+
+.watermark {
+  position: absolute;
+  right: -150px; top: 40px;
+  width: 620px; height: 445px;
+  object-fit: contain;
+  opacity: .055;
+  pointer-events: none;
+}
+
+/* ---------- hero: an editorial column grid ---------- */
+
+.hero::before {
+  content: "";
+  position: absolute; inset: 0; z-index: 0;
+  pointer-events: none;
+  background-image: repeating-linear-gradient(90deg, rgba(20, 30, 51, .055) 0 1px, transparent 1px 152px);
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, rgba(0,0,0,.45) 55%, transparent 92%);
+  mask-image: linear-gradient(180deg, #000 0%, rgba(0,0,0,.45) 55%, transparent 92%);
+}
+
+/* ---------- alternating sections get a quiet dot field ---------- */
+
+.section.alt {
+  background-color: var(--paper-2);
+  background-image: radial-gradient(rgba(20, 30, 51, .07) 1px, transparent 1.3px);
+  background-size: 26px 26px;
+}
+
+/* ---------- dark sections: soft light and depth ---------- */
+
+.section.dark {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--ground);
+  background-image:
+    radial-gradient(820px 460px at 88% -14%, rgba(46, 82, 168, .40), transparent 68%),
+    radial-gradient(560px 400px at 2% 112%, rgba(180, 81, 44, .15), transparent 70%);
+}
+
+.section.dark .wrap { position: relative; z-index: 1; }
+
+.say {
+  background-color: var(--ground);
+  background-image:
+    radial-gradient(680px 460px at 14% 18%, rgba(46, 82, 168, .36), transparent 70%),
+    radial-gradient(560px 380px at 90% 86%, rgba(143, 180, 240, .13), transparent 72%);
+}
+
+/* ---------- footer: fine diagonal hatching ---------- */
+
+.footer {
+  background-color: var(--ground);
+  background-image: repeating-linear-gradient(135deg, rgba(244, 241, 234, .035) 0 1px, transparent 1px 15px);
+}
+
+/* ---------- doctors page header ---------- */
+
+.browse-head {
+  position: relative;
+  background-image: repeating-linear-gradient(90deg, rgba(20, 30, 51, .05) 0 1px, transparent 1px 152px);
+  -webkit-mask-image: none;
+}
+
+@media (max-width: 900px) {
+  .watermark { width: 380px; height: 273px; right: -120px; top: 20px; }
+  .hero::before, .browse-head { background-image: none; }
+}
