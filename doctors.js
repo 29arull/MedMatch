@@ -4,7 +4,7 @@
    and everything on this page keeps working. */
 
 var DOCTORS = [
-  { id: 1,  name: 'Dr. N. Kerr',    specialty: 'Cardiology',        practice: 'Private practice',  city: 'Santa Clara',   minAge: 16, hours: 4, days: 2,  spots: 2, when: 'Weekends',        blurb: 'Clinic mornings and echo reads. Happy to walk through what a cath lab day looks like.' },
+  { id: 1,  name: 'Dr. J. J. Jonah',    specialty: 'Cardiology',        practice: 'Private practice',  city: 'Santa Clara',   minAge: 16, hours: 4, days: 2,  spots: 2, when: 'Weekends',        blurb: 'Clinic mornings and echo reads. Happy to walk through what a cath lab day looks like.' },
   { id: 2,  name: 'Dr. J. Alberts',    specialty: 'Pediatrics',        practice: 'Community clinic',  city: 'San Jose',      minAge: 15, hours: 6, days: 4,  spots: 3, when: 'Weekday afternoons', blurb: 'Busy well child clinic. You will see a lot of patients in a short time.' },
   { id: 3,  name: 'Dr. K. Li',      specialty: 'Family Medicine',   practice: 'Group practice',    city: 'Sunnyvale',     minAge: 14, hours: 4, days: 1,  spots: 1, when: 'Saturdays',        blurb: 'Good first shadow if you have never been in a clinic before. Low pressure.' },
   { id: 4,  name: 'Dr. H. Alberts', specialty: 'Dermatology',       practice: 'Private practice',  city: 'Palo Alto',     minAge: 16, hours: 3, days: 6,  spots: 1, when: 'Friday mornings',  blurb: 'Procedure heavy. Biopsies and excisions most sessions.' },
