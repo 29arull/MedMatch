@@ -28,7 +28,7 @@
 
   --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
   --display: 'Space Grotesk', 'Helvetica Neue', Arial, sans-serif;
-  --mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+  --mono: 'Nunito', 'Inter', -apple-system, 'Segoe UI', Arial, sans-serif;
 }
 
 * { box-sizing: border-box; }
@@ -120,7 +120,7 @@ body::after {
 .brand b { font-weight: 700; }
 .brand i { font-style: normal; font-weight: 400; }
 
-.mark { width: 31px; height: 24px; flex: none; }
+.mark { width: 36px; height: 26px; flex: none; }
 
 .nav-links {
   display: flex; gap: 30px; margin-left: auto;
@@ -410,7 +410,7 @@ h1 .grad { color: var(--accent); }
 .say-text .w.lit { color: var(--paper); }
 .say-text .w.key.lit { color: var(--accent-light); }
 
-.say-mark { position: absolute; left: 50%; bottom: 7vh; transform: translateX(-50%); width: 38px; height: 30px; opacity: .45; }
+.say-mark { position: absolute; left: 50%; bottom: 7vh; transform: translateX(-50%); width: 42px; height: 30px; opacity: .45; }
 
 /* ---------- hero network canvas ---------- */
 
